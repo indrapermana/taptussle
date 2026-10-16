@@ -1733,6 +1733,8 @@ Shared-screen audit:
     iPhone release launch; a paid developer account is required for distribution.
   - [x] Replace the in-app legal placeholder with the confirmed publisher,
     PT INDESYA KARYA DIGITAL, and support@indesyakaryadigital.com.
+  - [x] Prepare the publication-ready privacy policy source in
+    `PRIVACY_POLICY.md`.
   - [ ] Supply final public support/privacy URLs and capture final signed-build
     screenshots. Detailed build evidence and blockers are in
     `M23_RELEASE_BUILD_RESULTS.md`.

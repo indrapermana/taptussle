@@ -37,6 +37,9 @@ Final category availability and naming must be selected in each store console.
 
 ## Privacy and content declaration draft
 
+The publication-ready policy text is maintained in `PRIVACY_POLICY.md`. Publish
+that content at a stable, publicly accessible URL before store submission.
+
 Validate these answers against the final binary and each store's live form:
 
 - Data collected or linked to the user: none
