@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../app/tap_tussle_theme.dart';
 
@@ -6,6 +7,10 @@ enum LegalDocument { terms, privacy }
 
 class LegalDocumentScreen extends StatelessWidget {
   const LegalDocumentScreen({required this.document, super.key});
+
+  static final Uri _privacyPolicyUri = Uri.parse(
+    'https://www.indesyakaryadigital.com/products/taptussle/privacy-policy',
+  );
 
   final LegalDocument document;
 
@@ -57,26 +62,34 @@ class LegalDocumentScreen extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(height: 16),
-                  if (isPrivacy) ...const [
-                    _LegalSection(
+                  if (isPrivacy) ...[
+                    const _LegalSection(
                       title: 'Your data stays on your device',
                       body:
                           'TapTussle has no account, advertising, analytics, or online gameplay. Game preferences such as favourites, game setup, volume, and vibration are stored locally on your device.',
                     ),
-                    _LegalSection(
+                    const _LegalSection(
                       title: 'No collection or sharing',
                       body:
                           'The app does not collect, transmit, sell, or share personal information. Removing the app or clearing its data removes its locally stored preferences.',
                     ),
-                    _LegalSection(
+                    const _LegalSection(
                       title: 'Changes',
                       body:
                           'If a future version adds features that handle personal data, this policy will be updated before those features are released.',
                     ),
-                    _LegalSection(
+                    const _LegalSection(
                       title: 'Contact',
                       body:
                           'TapTussle is published by PT INDESYA KARYA DIGITAL. Privacy questions can be sent to support@indesyakaryadigital.com.',
+                    ),
+                    Semantics(
+                      link: true,
+                      child: FilledButton.icon(
+                        onPressed: () => _openPrivacyPolicy(context),
+                        icon: const Icon(Icons.open_in_new_rounded),
+                        label: const Text('Open privacy policy online'),
+                      ),
                     ),
                   ] else ...const [
                     _LegalSection(
@@ -102,6 +115,18 @@ class LegalDocumentScreen extends StatelessWidget {
         ),
       ),
     );
+  }
+
+  Future<void> _openPrivacyPolicy(BuildContext context) async {
+    final opened = await launchUrl(
+      _privacyPolicyUri,
+      mode: LaunchMode.externalApplication,
+    );
+    if (!opened && context.mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Could not open the privacy policy.')),
+      );
+    }
   }
 }
 

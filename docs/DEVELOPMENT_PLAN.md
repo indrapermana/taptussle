@@ -1727,16 +1727,19 @@ Shared-screen audit:
   - [x] Draft store copy, screenshot plan, privacy/content declarations, and
     consolidated attribution record are captured in `STORE_LISTING_DRAFT.md`
     and `ATTRIBUTIONS.md`.
-  - [ ] Create and back up the Android upload key, configure private
-    `android/key.properties`, and produce the signed App Bundle.
+  - [x] Create and back up the Android upload key, configure private
+    `android/key.properties`, and produce the signed App Bundle. The first
+    signed `1.0.0+1` bundle was produced and signature-verified on 2026-12-02.
   - [ ] Restore a trusted Apple signing identity/profile and repeat the physical
     iPhone release launch; a paid developer account is required for distribution.
   - [x] Replace the in-app legal placeholder with the confirmed publisher,
     PT INDESYA KARYA DIGITAL, and support@indesyakaryadigital.com.
   - [x] Prepare the publication-ready privacy policy source in
     `PRIVACY_POLICY.md`.
-  - [ ] Supply final public support/privacy URLs and capture final signed-build
-    screenshots. Detailed build evidence and blockers are in
+  - [ ] Supply the final public support URL and capture final signed-build
+    screenshots. The public privacy-policy URL is live at
+    `https://www.indesyakaryadigital.com/products/taptussle/privacy-policy` and
+    linked from the in-app policy screen. Detailed build evidence and blockers are in
     `M23_RELEASE_BUILD_RESULTS.md`.
 - [ ] M23.7 Choose the release semantic version, increment the build number in
   `pubspec.yaml`, produce final store artifacts, and attach automated, build,

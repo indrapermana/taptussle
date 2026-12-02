@@ -79,6 +79,7 @@ and unfinished placeholder copy.
 - Publisher/legal name: PT INDESYA KARYA DIGITAL
 - Support email: support@indesyakaryadigital.com
 - Public support URL
-- Public privacy-policy URL
+- Public privacy-policy URL:
+  https://www.indesyakaryadigital.com/products/taptussle/privacy-policy
 - Store seller/developer account names
 - Final localized copy, if languages beyond English will ship

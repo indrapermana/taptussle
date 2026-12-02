@@ -32,20 +32,42 @@ configuration compiles and cannot masquerade as a distributable signed build.
 
 ## Remaining blockers
 
-1. Create and securely back up an Android upload keystore, copy
-   `android/key.properties.example` to `android/key.properties`, and build the
-   signed Android App Bundle.
+1. Upload the signed Android App Bundle to Play Console Internal testing and
+   verify installation of the Play-delivered build on a physical Android device.
 2. Restore a valid Apple Development/Distribution identity and provisioning
    profile, repeat the physical iPhone launch, and later archive with the paid
    Apple Developer account used for App Store submission.
-3. Publish the privacy policy and support page at stable public URLs. The
-   confirmed publisher, PT INDESYA KARYA DIGITAL, and support email,
-   support@indesyakaryadigital.com, are now present in the in-app legal pages.
+3. Publish the support page at a stable public URL. The privacy policy is now
+   public and linked in-app. The confirmed publisher, PT INDESYA KARYA DIGITAL,
+   and support email, support@indesyakaryadigital.com, are present in the legal
+   pages.
 4. Capture final store screenshots from the signed candidate and complete the
    store questionnaires using the declaration draft.
 5. Complete deferred M23.3 profiling before declaring the release candidate
    final, unless the project owner explicitly accepts that release risk.
 
-M23.6 therefore remains in progress. Compilation and Android physical launch are
-proven; distribution signing and public support/privacy URLs still gate final
-artifacts.
+M23.6 therefore remains in progress. Compilation, Android physical launch, and
+Android distribution signing are proven; Play internal testing, the public
+support URL, final screenshots, and Apple distribution signing remain open.
+
+## Android signed App Bundle update — 2 December 2026
+
+- Created the private Android upload keystore and configured the ignored
+  `android/key.properties` file without adding signing secrets to Git.
+- `flutter build appbundle --release` produced the signed bundle at
+  `build/app/outputs/bundle/release/app-release.aab`.
+- Bundle version: `1.0.0+1`.
+- Bundle size: 97,667,206 bytes (97.7 MB as reported by Flutter).
+- SHA-256:
+  `8f1967150fd99e701d4f17ca8f4be7b618df5d4fdffd9c7597be1b555300508f`.
+- `jarsigner -verify` passed. Its self-signed-certificate and missing timestamp
+  warnings are expected for the private upload certificate; Play App Signing
+  will sign delivered APKs with Google's app-signing key.
+- Published privacy policy:
+  `https://www.indesyakaryadigital.com/products/taptussle/privacy-policy`.
+- The in-app Privacy Policy now exposes this public page through an external
+  browser link.
+
+The Android distribution-signing blocker is closed. Remaining M23.6 Android
+work is the public support URL, final screenshots/store declarations, Play
+Console internal-test upload, and installation of the Play-delivered build.
